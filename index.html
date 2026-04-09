@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شجرہ نسب قبیلہ ڈھونڈ عباسی - مکمل اور درست</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Arial', sans-serif;
+            background: #0a2f1f;
+            background-image: radial-gradient(circle at 10% 20%, #1a4a2e 0%, #071a0e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .poster {
+            max-width: 100%;
+            width: 1200px;
+            background: #fdf6e3;
+            border: 12px solid #d4af37;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), inset 0 0 0 2px #b8860b;
+            padding: 30px 20px;
+            direction: rtl;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .title h1 {
+            font-size: 2.2rem;
+            color: #0a2f1f;
+            text-shadow: 2px 2px 0px #d4af37;
+        }
+
+        .title h3 {
+            color: #0a2f1f;
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* شجرہ کا مین کنٹینر */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* ہر لیول کا ڈبہ */
+        .level {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .level-number {
+            min-width: 80px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #d4af37;
+            background: #0a2f1f;
+            padding: 4px 8px;
+            border-radius: 20px;
+            text-align: center;
+            margin-left: 15px;
+        }
+
+        .level-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        /* باپ کا نام */
+        .father {
+            background: #0a2f1f;
+            color: #d4af37;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            border: 2px solid #d4af37;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .father.root {
+            background: #d4af37;
+            color: #0a2f1f;
+            border: 3px solid #0a2f1f;
+            font-size: 20px;
+            padding: 10px 25px;
+        }
+
+        /* تیر کا نشان */
+        .arrow {
+            font-size: 22px;
+            color: #0a2f1f;
+            margin: 0 5px;
+        }
+
+        /* بیٹوں کی فہرست */
+        .sons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .son {
+            background: #ffffff;
+            border: 2px solid #0a2f1f;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #0a2f1f;
+            border-top: 3px solid #d4af37;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .son.highlight {
+            background: #fff3cd;
+            border-color: #d4af37;
+            border-width: 3px;
+        }
+
+        /* ڈھونڈ خان کے لیے خاص */
+        .son.dhound {
+            background: #d4af37;
+            color: #0a2f1f;
+            border: 2px solid #0a2f1f;
+            font-weight: bold;
+        }
+
+        /* اگر کوئی بیٹا نہیں تو */
+        .no-son {
+            color: #888;
+            font-style: italic;
+            padding: 5px;
+        }
+
+        /* موبائل */
+        @media (max-width: 600px) {
+            .poster {
+                padding: 15px 10px;
+            }
+            .level {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .level-number {
+                margin-bottom: 5px;
+            }
+            .father {
+                font-size: 13px;
+                min-width: 150px;
+            }
+            .son {
+                font-size: 11px;
+                padding: 3px 10px;
+                white-space: normal;
+            }
+            .title h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="poster">
+    <div class="title">
+        <h1>شجرہ نسب قبیلہ عباسی</h1>
+        <h3>حضرت عباس بن عبدالمطلب رضی اللہ عنہما کی اولاد سے</h3>
+        <p style="color: #0a2f1f; margin-top: 10px; font-size: 14px;">← تیر کا نشان باپ سے بیٹے کی طرف اشارہ کرتا ہے</p>
+    </div>
+
+    <div class="tree-container">
+        <!-- Level 1 -->
+        <div class="level">
+            <div class="level-number">سطح 1</div>
+            <div class="level-content">
+                <span class="father root">حضرت عبدالمطلب</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">حضرت عبداللہ</span>
+                    <span class="son">حضرت ابو طالب</span>
+                    <span class="son highlight">حضرت عباس</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3: حضرت عباس کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 3</div>
+            <div class="level-content">
+                <span class="father">حضرت عباس</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">حضرت فضل</span>
+                    <span class="son">عبداللہ (ابن عباس)</span>
+                    <span class="son highlight">عبیداللہ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 4: عبیداللہ کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 4</div>
+            <div class="level-content">
+                <span class="father">عبیداللہ</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">طلحہ</span>
+                    <span class="son highlight">محمد</span>
+                    <span class="son">جعفر</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 5: محمد کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 5</div>
+            <div class="level-content">
+                <span class="father">محمد</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">عبداللہ</span>
+                    <span class="son highlight">سعید</span>
+                    <span class="son">سلیم</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 6: سعید کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 6</div>
+            <div class="level-content">
+                <span class="father">سعید</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">یافث</span>
+                    <span class="son">احمد</span>
+                    <span class="son">عبداللہ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 7: یافث کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 7</div>
+            <div class="level-content">
+                <span class="father">یافث</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">عادل</span>
+                    <span class="son">علی</span>
+                    <span class="son">عبداللہ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 8: عادل کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 8</div>
+            <div class="level-content">
+                <span class="father">عادل</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">اسحاق</span>
+                    <span class="son">محمد</span>
+                    <span class="son">قاسم</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 9: اسحاق کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 9</div>
+            <div class="level-content">
+                <span class="father">اسحاق</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">فضل</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 10: فضل کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 10</div>
+            <div class="level-content">
+                <span class="father">فضل</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">رفیع</span>
+                    <span class="son">عثمان</span>
+                    <span class="son">حسن</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 11: رفیع کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 11</div>
+            <div class="level-content">
+                <span class="father">رفیع</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">عباس</span>
+                    <span class="son">ابو بکر</span>
+                    <span class="son">سعید</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 12: عباس کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 12</div>
+            <div class="level-content">
+                <span class="father">عباس</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">نوح</span>
+                    <span class="son">عبداللہ</span>
+                    <span class="son">محمد</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 13: نوح کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 13</div>
+            <div class="level-content">
+                <span class="father">نوح</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">طائف شاہ</span>
+                    <span class="son">نائف</span>
+                    <span class="son">ہارون</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 14: طائف شاہ کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 14</div>
+            <div class="level-content">
+                <span class="father">طائف شاہ</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">غیاث الدین ضراب خان عباسی المعروف سردار ضراب خان عباسی</span>
+                    <span class="son">عبدالعزیز</span>
+                    <span class="son">احمد</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 15: ضراب خان کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 15</div>
+            <div class="level-content">
+                <span class="father">ضراب خان عباسی</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">محمد اکبر خان عباسی المعروف اکبر گںہی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 16: اکبر خان کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 16</div>
+            <div class="level-content">
+                <span class="father">محمد اکبر خان عباسی</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">کنور خان المعروف کںہوزور خان</span>
+                    <span class="son">سردار خان عرف سراڑہ خان</span>
+                    <span class="son">سلم خان</span>
+                    <span class="son">شاہ ولی خان</span>
+                    <span class="son">مولم خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 17: کنور خان کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 17</div>
+            <div class="level-content">
+                <span class="father">کنور خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">کالو خان المعروف کالورائے خان</span>
+                    <span class="son">بہادر خان</span>
+                    <span class="son">فرادم خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 18: کالو خان کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 18</div>
+            <div class="level-content">
+                <span class="father">کالو خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                   <span class="son highlight">قدرت اللہ خان عرف قوند خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 19: قدرت کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 19</div>
+            <div class="level-content">
+                <span class="father">قدرت اللہ خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">نیک محمد خان عرف نکودر خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 20: نیک محمد کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 20</div>
+            <div class="level-content">
+                <span class="father">نیک محمد خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">دلیل محمد خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 21: دلیل کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 21</div>
+            <div class="level-content">
+                <span class="father">دلیل محمد خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">راسب خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 22: راسب خان کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 22</div>
+            <div class="level-content">
+                <span class="father">راسب خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">باغ ولی خان عرف بھاگ خان</span>
+                    <span class="son dhound">حضرت شاہ ولی خان المعروف ڈھونڈ خان عباسی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 23: باغ ولی کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 23</div>
+            <div class="level-content">
+                <span class="father">باغ ولی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">جسکم خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 24 -->
+        <div class="level">
+            <div class="level-number">سطح 24</div>
+            <div class="level-content">
+                <span class="father">جسکم خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">جس خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 25 -->
+        <div class="level">
+            <div class="level-number">سطح 25</div>
+            <div class="level-content">
+                <span class="father">جس خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">اس خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 26 -->
+        <div class="level">
+            <div class="level-number">سطح 26</div>
+            <div class="level-content">
+                <span class="father">اس خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">سید مصلی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 27 -->
+        <div class="level">
+            <div class="level-number">سطح 27</div>
+            <div class="level-content">
+                <span class="father">سید مصلی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">کالو خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 28 -->
+        <div class="level">
+            <div class="level-number">سطح 28</div>
+            <div class="level-content">
+                <span class="father">کالو خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">گگی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 29 -->
+        <div class="level">
+            <div class="level-number">سطح 29</div>
+            <div class="level-content">
+                <span class="father">گگی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">پاجل خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 30 -->
+        <div class="level">
+            <div class="level-number">سطح 30</div>
+            <div class="level-content">
+                <span class="father">پاجل خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">آدم خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 31 -->
+        <div class="level">
+            <div class="level-number">سطح 31</div>
+            <div class="level-content">
+                <span class="father">آدم خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">مہر خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 32 -->
+        <div class="level">
+            <div class="level-number">سطح 32</div>
+            <div class="level-content">
+                <span class="father">مہر خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">فرید خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 33 -->
+        <div class="level">
+            <div class="level-number">سطح 33</div>
+            <div class="level-content">
+                <span class="father">فرید خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">حسن خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 34 -->
+        <div class="level">
+            <div class="level-number">سطح 34</div>
+            <div class="level-content">
+                <span class="father">حسن خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">ٹنی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 35 -->
+        <div class="level">
+            <div class="level-number">سطح 35</div>
+            <div class="level-content">
+                <span class="father">ٹنی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">کالو خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 36 -->
+        <div class="level">
+            <div class="level-number">سطح 36</div>
+            <div class="level-content">
+                <span class="father">کالو خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">مال خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 37 -->
+        <div class="level">
+            <div class="level-number">سطح 37</div>
+            <div class="level-content">
+                <span class="father">مال خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">اتہار سہو خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 38 -->
+        <div class="level">
+            <div class="level-number">سطح 38</div>
+            <div class="level-content">
+                <span class="father">اتہار سہو خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">میر علی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 39: میر علی کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 39</div>
+            <div class="level-content">
+                <span class="father">میر علی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">چنگس خان</span>
+                    <span class="son">سواہن خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 40: چنگس کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 40</div>
+            <div class="level-content">
+                <span class="father">چنگس خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">باور خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 41 -->
+        <div class="level">
+            <div class="level-number">سطح 41</div>
+            <div class="level-content">
+                <span class="father">باور خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">سنگری خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 42: سنگری کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 42</div>
+            <div class="level-content">
+                <span class="father">سنگری خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">مارا خان</span>
+                    <span class="son highlight">عزیر خان عرف جی خان</span>
+                    <span class="son">کیور خان</span>
+                    <span class="son">عالم خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 43: عزیر کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 43</div>
+            <div class="level-content">
+                <span class="father">عزیر خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">خوشی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 44 -->
+        <div class="level">
+            <div class="level-number">سطح 44</div>
+            <div class="level-content">
+                <span class="father">خوشی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">سورج خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 45: سورج کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 45</div>
+            <div class="level-content">
+                <span class="father">سورج خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">محمد صادق خان</span>
+                    <span class="son highlight">محمد فاضل خان</span>
+                    <span class="son">پار بیگ خان</span>
+                    <span class="son">نور خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 46: محمد فاضل کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 46</div>
+            <div class="level-content">
+                <span class="father">محمد فاضل خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">آسر خان</span>
+                    <span class="son highlight">شیر ولی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 47: شیر ولی کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 47</div>
+            <div class="level-content">
+                <span class="father">شیر ولی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">منو خان</span>
+                    <span class="son">نادر خان</span>
+                    <span class="son highlight">میر زمان خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 48: میر زمان کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 48</div>
+            <div class="level-content">
+                <span class="father">میر زمان خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">حسن علی خان</span>
+                    <span class="son">روشن علی خان</span>
+                    <span class="son">محبت علی خان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 49: حسن علی کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 49</div>
+            <div class="level-content">
+                <span class="father">حسن علی خان</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">سائیں نواب جی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 50: سائیں نواب کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 50</div>
+            <div class="level-content">
+                <span class="father">سائیں نواب جی</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">میر ولی جی</span>
+                    <span class="son">محمد یوسف جی</span>
+                    <span class="son">غلام محمد جی</span>
+                    <span class="son">محمد سلیمان جی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 51: میر ولی جی کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 51</div>
+            <div class="level-content">
+                <span class="father">میر ولی جی</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son">محمد سعید</span>
+                    <span class="son">محمد ابراہیم</span>
+                    <span class="son highlight">محمد یونس</span>
+                    <span class="son">محمد صادق</span>
+                    <span class="son">محمد اسحاق</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 52: محمد یونس کا بیٹا -->
+        <div class="level">
+            <div class="level-number">سطح 52</div>
+            <div class="level-content">
+                <span class="father">محمد یونس</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">محمد جاوید</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 53: محمد جاوید کے بیٹے -->
+        <div class="level">
+            <div class="level-number">سطح 53</div>
+            <div class="level-content">
+                <span class="father">محمد جاوید</span>
+                <span class="arrow">←</span>
+                <div class="sons">
+                    <span class="son highlight">جبران جاوید عباسی</span>
+                    <span class="son">محمد فرحان جاوید</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: center; color: #0a2f1f; font-size: 12px; border-top: 1px solid #d4af37; padding-top: 15px;">
+        <strong>نوٹ:</strong> <span style="background: #fff3cd; padding: 2px 8px; border-radius: 15px;">ہائی لائٹ شدہ نام</span> وہ ہیں جن سے آگے نسل چلی ہے۔ 
+        <span style="background: #d4af37; padding: 2px 8px; border-radius: 15px; margin-right: 10px;">ڈھونڈ خان عباسی</span>
+    </div>
+</div>
+</body>
+</html>
